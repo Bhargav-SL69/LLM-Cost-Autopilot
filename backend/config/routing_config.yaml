@@ -1,0 +1,27 @@
+# Dynamic tier-to-model mapping.
+# The classifier assigns each incoming prompt to one of these tiers;
+# the router picks the provider/model pair configured here for that tier.
+# The full model catalog (2-3 models per provider) lives in the model registry
+# service and stays selectable via force_model even when not a tier default.
+tiers:
+  simple:
+    provider: ollama
+    model: llama3.2
+  simple_plus:
+    provider: openai
+    model: gpt-4.1-mini
+  medium:
+    provider: google
+    model: gemini-1.5-flash-8b
+  medium_premium:
+    provider: google
+    model: gemini-1.5-flash
+  local_reasoning:
+    provider: ollama
+    model: deepseek-r1
+  complex:
+    provider: anthropic
+    model: claude-haiku-5-5
+  complex_premium:
+    provider: anthropic
+    model: claude-sonnet-5-5

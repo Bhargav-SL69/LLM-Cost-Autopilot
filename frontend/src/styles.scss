@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  background-color: #05060a;
+  color: #e6e8ef;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.glass-panel {
+  background: rgba(17, 21, 31, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@keyframes idle-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(124, 92, 255, 0);
+  }
+}
+
+.node-ring {
+  animation: idle-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes response-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.response-reveal {
+  animation: response-reveal 0.4s ease-out;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.bg-blob {
+  animation: drift 18s ease-in-out infinite;
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: -50% -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(124, 92, 255, 0.08) 48%,
+    rgba(124, 92, 255, 0.16) 50%,
+    rgba(124, 92, 255, 0.08) 52%,
+    transparent 60%
+  );
+  animation: sheen-sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-60%) translateY(-60%);
+  }
+  100% {
+    transform: translateX(60%) translateY(60%);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes beam-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.beam-flow {
+  stroke-dasharray: 6 6;
+  animation: beam-flow 1s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.glow-border-spin {
+  position: relative;
+}
+
+.glow-border-spin::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent, var(--accent, #7c5cff), transparent 30%);
+  animation: spin-slow 2.2s linear infinite;
+  z-index: -1;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-y {
+  animation: float-y 3.4s ease-in-out infinite;
+}
+
+/* Film-grain overlay for cinematic depth */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.6s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-2%, -1%);
+  }
+}
+
+/* Animated multi-color gradient text */
+@keyframes gradient-shift {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #7c5cff, #ff6ec7, #60a5fa, #7c5cff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 5s linear infinite;
+}
+
+/* Big glowing primary CTA */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #7c5cff, #9f6bff 45%, #ff6ec7 100%);
+  box-shadow: 0 0 25px rgba(124, 92, 255, 0.55), 0 0 60px rgba(255, 110, 199, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-cta:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 0 34px rgba(124, 92, 255, 0.75), 0 0 80px rgba(255, 110, 199, 0.28);
+}
+
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%);
+  transform: translateX(-120%);
+  transition: none;
+}
+
+.btn-cta:hover::after {
+  animation: shimmer-sweep 0.9s ease;
+}
+
+@keyframes shimmer-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Radar HUD rings for the routing visualizer */
+@keyframes spin-slow-30 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.radar-ring-a {
+  animation: spin-slow-30 22s linear infinite;
+}
+
+.radar-ring-b {
+  animation: spin-reverse 16s linear infinite;
+}
+
+.radar-sweep {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(124, 92, 255, 0.35) 18deg, transparent 40deg);
+  animation: spin-slow-30 5s linear infinite;
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px 4px rgba(124, 92, 255, 0.35), inset 0 0 20px rgba(124, 92, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px 10px rgba(124, 92, 255, 0.55), inset 0 0 30px rgba(124, 92, 255, 0.35);
+  }
+}
+
+.core-pulse {
+  animation: core-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes orb-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.orb-bob-wrap {
+  animation: orb-bob 3.6s ease-in-out infinite;
+}
